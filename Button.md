@@ -26,3 +26,9 @@ $button->setVisibleIfTitle("BUTTON_TITLE_TEST");
 
 // others properties ...
 ```
+
+3. Add the image to my root:
+```PHP
+# Add the element to the root instance
+$root->addElement($image);
+```

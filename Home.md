@@ -14,7 +14,7 @@ cd EasyUIBuilder/
 ## start
 1. create root file in `refaltor/roots/`
 
-#### example
+#### root example
 ```PHP
 <?php
 
@@ -62,7 +62,7 @@ class LabelTest implements RootBuild
 ```
 
 2. register root file in `refaltor/ui/Entry.php` il `startingService()` function
-#### example
+#### register example
 ```PHP
 <?php
 

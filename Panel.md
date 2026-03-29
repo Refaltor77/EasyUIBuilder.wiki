@@ -1,113 +1,91 @@
-![panel](https://github.com/GoldRush-developpement/EasyUIBuilder/blob/main/img/panel.png)
+# Panel
 
-## What is a Panel?
-A panel is a UI element used to group and organize other UI elements, providing layout, visibility, and interactive properties.
+Container element for grouping and layout. Most properties inherited by StackPanel.
 
-## How to Create a Panel on My Root Builder? 🔥
-1. Instantiate the panel:
-```PHP
-$panel = Panel::create("panel_test");
+## Creation
+
+```php
+use refaltor\ui\elements\Panel;
+
+$panel = Panel::create("my_panel");
 ```
 
-2. Set the desired properties:
-```PHP
-// Set the visibility of the panel
-$panel->setVisible(true); // Set the panel as visible
-$panel->setVisible(false); // Set the panel as invisible
+## Properties
 
-// Set the enabled state of the panel
-$panel->setEnabled(true); // Enable the panel and its children
-$panel->setEnabled(false); // Disable the panel and its children if locked
+All [Element](Element) properties are available, plus:
 
-// Set the Z-Index/Layer of the panel relative to the parent
-$panel->setLayer($zIndex);
+```php
+// Visibility & state
+$panel->setVisible(true);
+$panel->setEnabled(true);
+$panel->setAlpha(0.9);
+$panel->setPropagateAlpha(true);
 
-// Set the alpha/transparency of the panel
-$panel->setAlpha($alpha); // Set the alpha value (0.0 to 1.0)
+// Clipping
+$panel->setClipsChildren(true);
+$panel->setAllowClipping(true);
+$panel->setClipOffset([0, 0]);
+$panel->setEnableScissorTest(true);
 
-// Enable or disable alpha propagation to children
-$panel->setPropagateAlpha(true); // Enable alpha propagation to children
-$panel->setPropagateAlpha(false); // Disable alpha propagation to children
+// Layout
+$panel->setLayer(2);
+$panel->setSelected(false);
+$panel->setUseChildAnchors(true);
 
-// Cut off visually and interactively everything beyond the panel's boundaries
-$panel->setClipsChildren(true); // Cut off content beyond boundaries
-$panel->setClipsChildren(false); // Allow content to overflow
+// Animation
+$panel->setDisableAnimFastForward(false);
+$panel->setAnimationResetName("reset_anim");
 
-// Control if clips_children works in the panel
-$panel->setAllowClipping(true); // Enable clipping behavior
-$panel->setAllowClipping(false); // Disable clipping behavior
-
-// Set the clip offset from the start of the clipping
-$panel->setClipOffset([$x, $y]);
-
-// Set the scissor test property
-$panel->setEnableScissorTest(true); // Enable scissor test
-$panel->setEnableScissorTest(false); // Disable scissor test
-
-// Set the property bag (variables more related to data)
-$panel->setPropertyBag($propertyBag);
-
-// Set if the panel is selected by default
-$panel->setSelected(true); // Panel is selected
-$panel->setSelected(false); // Panel is not selected
-
-// Use child anchors (anchor_from and anchor_to) for the panel
-$panel->setUseChildAnchors(true); // Use child anchors
-$panel->setUseChildAnchors(false); // Do not use child anchors
-
-// Add children elements to the panel
-$panel->addElements($elements);
-
-// Set animations for the panel
-$panel->setAnimations($animations);
-
-// Disable fast-forwarding animations
-$panel->setDisableAnimFastForward(true); // Disable animation fast-forwarding
-
-// Set the animation reset name
-$panel->setAnimationResetName($resetName);
-
-// Ignore the panel (set to false to display)
-$panel->setIgnored(true); // Panel is ignored (not displayed)
-$panel->setIgnored(false); // Panel is not ignored (displayed)
-
-// Set variables and conditions to change variable values
-$panel->setVariables($variables);
-
-// Modify UI files of resource packs with modifications
-$panel->setModifications($modifications);
-
-// Set the grid position in rows and columns
-$panel->setGridPosition([$row, $column]);
-
-// Set the collection index
-$panel->setCollectionIndex($index);
-
-# Additional functions are available for further customization.
+// Data
+$panel->setPropertyBag(["#key" => "value"]);
 ```
 
-2. Set the desired properties:
-```PHP
-# Add the element to the root instance
-$root->addElement($panel);
+## Children
+
+```php
+$panel->addChild($label);
+$panel->addChilds([$image, $button, $grid]);
 ```
 
-3. Add element in root
-```PHP
-# Add the element to the root instance
-$root->addElement($panel);
+## Complete Example
+
+```php
+$mainPanel = Panel::create("main")
+    ->setSizePercentage(100, 100);
+
+// Background
+$mainPanel->addChild(
+    Image::create("bg", "textures/ui/dialog_background_opaque")
+        ->setSizePercentage(100, 100)
+        ->setNinesliceSize(4)
+        ->setLayer(-1)
+);
+
+// Content
+$mainPanel->addChild(
+    Label::create("title", "My Panel")
+        ->setFontSize(Label::FONT_LARGE)
+        ->setShadow()
+        ->setAnchorFrom(Element::ANCHOR_TOP_MIDDLE)
+        ->setAnchorTo(Element::ANCHOR_TOP_MIDDLE)
+        ->setOffset(0, 10)
+);
+
+$root->addElement($mainPanel);
 ```
 
+## With Bindings & Animations
 
-## childs 
-```PHP
-// Create an array of child elements
-$elements = [
-    $child1,
-    $child2,
-    // Add more child elements as needed
-];
-
-// Add the child elements to the panel
-$panel->addChilds($elements);
+```php
+$panel = Panel::create("animated_panel")
+    ->setSize(200, 100)
+    ->addAnim("@fade_in")
+    ->addBinding(Binding::visibility("(#title_text = 'SHOW_ME')"));
 ```
+
+## See Also
+
+- [[Element]] — Base class
+- [[Stack Panel]] — Auto-stacking variant
+- [[Binding]] — Visibility bindings
+- [[Animation]] — Panel animations

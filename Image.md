@@ -1,61 +1,95 @@
-![image](https://github.com/GoldRush-developpement/EasyUIBuilder/blob/main/img/image.png)
+# Image
 
-## What is an Image?
-An image is a UI element used to display graphics or pictures within your user interface.
+Image/texture display element with extensive options.
 
-## How to Create an Image on My Root Builder? 🔥
-1. Instantiate the image:
-```PHP
-$image = Image::create("image_test", "textures/ui/ExampleImage.png");
+## Creation
+
+```php
+use refaltor\ui\elements\Image;
+
+$image = Image::create("my_image", "textures/ui/my_texture");
 ```
-Set the desired properties:
-```PHP
-// Set the UV coordinates
-$image->setUV($u, $v);
 
-// Set the UV size
-$image->setUVSize($width, $height);
+> **Note:** Texture paths do NOT include the `.png` extension.
 
-// Set the texture file system source
-$image->setTextureFileSystem($fileSystem);
+## Properties
 
-// Specify if the image should tile when resized
-$image->setTiled(true); // Tiled image
-$image->setTiled("x"); // Tiled horizontally
-$image->setTiled("y"); // Tiled vertically
+### 9-Slice
 
-// Set the tile texture scale
-$image->setTiledScale($scaleX, $scaleY);
+Stretches the center while preserving border pixels:
 
-// Set the clip direction
-$image->setClipDirection("left"); // Clip from the left
-$image->setClipDirection("right"); // Clip from the right
-$image->setClipDirection("up"); // Clip from the top
-$image->setClipDirection("down"); // Clip from the bottom
-$image->setClipDirection("center"); // Clip from the center
-
-// Set the clip ratio
-$image->setClipRatio($ratio);
-
-// Enable pixel-perfect clipping
-$image->setClipPixelPerfect(true); // Enable pixel-perfect clipping
-
-// Keep the image ratio when resizing
-$image->setKeepRatio(true); // Keep image ratio
-
-// Use bilinear interpolation when resizing
-$image->setBilinear(true); // Use bilinear interpolation
-
-// Fill the image to the specified size
-$image->setFill(true); // Fill the image
-
-// Specify whether to fit the image to the width
-$image->setFitToWidth(true); // Fit to width
-
-# Other functions are available for further customization.
+```php
+$image->setNinesliceSize(4);         // Uniform border
+$image->setNinesliceSize([4, 4, 4, 4]); // Per-side [top, left, bottom, right]
 ```
-3. Add the image to my root:
-```PHP
-# Add the element to the root instance
-$root->addElement($image);
+
+### Tiling
+
+```php
+$image->setTiled(true);              // Enable tiling
+$image->setTiled("x");              // Tile horizontally only
+$image->setTiledScale([2.0, 2.0]);  // Scale of tiles
 ```
+
+### UV Mapping (Sprite Sheet)
+
+```php
+$image->setUv([16, 16]);            // Offset into sprite sheet
+$image->setUvSize([16, 16]);        // Size to crop
+```
+
+### Clipping
+
+```php
+$image->setClipDirection("left");    // left, right, up, down, center
+$image->setClipRatio(0.5);          // 0.0 = full, 1.0 = hidden
+$image->setClipPixelPerfect(true);
+```
+
+### Display Options
+
+```php
+$image->setKeepRatio(true);          // Maintain aspect ratio
+$image->setBilinear(true);           // Bilinear filtering
+$image->setFill(true);               // Fill mode
+$image->setFitToWidth(true);         // Fit to container width
+$image->setGrayscale(true);          // Grayscale filter
+$image->setForceTextureReload(true); // Force reload
+$image->setBaseSize([64, 64]);       // Base size reference
+```
+
+### File System
+
+```php
+$image->setTextureFileSystem("InUserPackage"); // Default
+$image->setZipFolder("skin_packs/my_pack");    // From zip
+```
+
+## Complete Example
+
+```php
+// Background with 9-slice
+$bg = Image::create("dialog_bg", "textures/ui/dialog_background_opaque")
+    ->setSizePercentage(100, 100)
+    ->setNinesliceSize(4)
+    ->setKeepRatio(false)
+    ->setLayer(-1);
+
+// Sprite from a sheet
+$icon = Image::create("heart_icon", "textures/ui/icons")
+    ->setUv([16, 0])
+    ->setUvSize([9, 9])
+    ->setSize(18, 18)
+    ->setKeepRatio(true);
+
+// Tiled pattern
+$pattern = Image::create("bg_pattern", "textures/ui/grid_pattern")
+    ->setTiled(true)
+    ->setTiledScale([2.0, 2.0])
+    ->setSizePercentage(100, 100);
+```
+
+## See Also
+
+- [[Element]] — Base class
+- [[Animation]] — Animate clip_ratio for progress bars

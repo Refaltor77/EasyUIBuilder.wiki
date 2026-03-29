@@ -1,102 +1,118 @@
-![wiki_logo](https://github.com/GoldRush-developpement/EasyUIBuilder/blob/main/img/wiki.png)
+![wiki_logo](https://raw.githubusercontent.com/Refaltor77/EasyUIBuilder/main/img/wiki.png)
 
-## Introduction
-Welcome to the EasyUIBuilder project wiki. This wiki provides in-depth information on how to use, configure, and extend the EasyUIBuilder project, a PHP library for creating user interfaces.
+# EasyUIBuilder Wiki
 
-## installation
+Welcome to the **EasyUIBuilder** wiki — the complete reference for building Minecraft Bedrock Edition JSON UI with PHP.
+
+## What is EasyUIBuilder?
+
+EasyUIBuilder is a PHP 8.0+ library that generates Minecraft Bedrock Edition JSON UI files using a fluent builder pattern. Write clean PHP code, get valid resource packs.
+
+## Installation
+
 ```bash
-git clone https://github.com/GoldRush-developpement/EasyUIBuilder
-```
-```
+git clone https://github.com/Refaltor77/EasyUIBuilder.git
 cd EasyUIBuilder/
+php start.php
 ```
 
-## start
-1. create root file in `refaltor/roots/`
+Or via Composer:
+```bash
+composer require refaltor/easy-ui-builder
+```
 
-#### root example
-```PHP
+## Getting Started
+
+### 1. Create a screen class
+
+Create a file in `tests/` (or wherever you like) implementing `RootBuild`:
+
+```php
 <?php
-
 namespace refaltor\roots;
 
 use refaltor\ui\builders\Root;
 use refaltor\ui\builders\RootBuild;
-use refaltor\ui\colors\BasicColor;
 use refaltor\ui\elements\Label;
+use refaltor\ui\colors\BasicColor;
 
-class LabelTest implements RootBuild
+class MyScreen implements RootBuild
 {
-
     public function root(): Root
     {
-        # create root instance
         $root = Root::create();
-
-
-        # create my element
-        $label = Label::create("label_test", "Hello EasyUIBuilder !")
-            ->setFontType(Label::TYPE_MINECRAFT_TEN)
-            ->setFontSize(Label::FONT_EXTRA_LARGE)
-            ->setColor(BasicColor::blue())
-            ->setShadow();
-
-
-        # add element in root instance
-        $root->addElement($label);
-
-        # return root instance
+        $root->addElement(
+            Label::create("title", "Hello World!")
+                ->setFontSize(Label::FONT_EXTRA_LARGE)
+                ->setShadow()
+                ->setColor(BasicColor::yellow())
+        );
         return $root;
     }
 
-    # namespace and .json file name
-    public function getNamespace(): string
-    {
-        return "ui_test";
-    }
-
-
-    # put the getPathName in your texture pack
-    # for the script to automatically generate the ui and
-    # the condition for the visible UI
-    # ---
-    # example put in your developpement_resources_pack in .com_mojang :)
-    public function getPathName(): string
-    {
-        return "./resources/pack_example/";
-    }
-
-    # title condition is very important because
-    # this is the title that makes your ui will become visible
-    public function titleCondition(): string
-    {
-        return "LABEL_TEST";
-    }
+    public function getNamespace(): string { return "my_screen"; }
+    public function getPathName(): string { return "./resources/pack_example/"; }
+    public function titleCondition(): string { return "MY_SCREEN_TITLE"; }
 }
 ```
 
-2. register root file in `refaltor/ui/Entry.php` il `startingService()` function
-#### register example
-```PHP
-<?php
+### 2. Register in Entry.php
 
-namespace refaltor\ui;
-
-
-use refaltor\roots\LabelTest;
-use refaltor\ui\builders\RootBuild;
-use refaltor\ui\helpers\RegisterHelper;
-
-class Entry extends RegisterHelper
-{
-    public function startingService(): void {
-
-
-        # register root ui
-        $this->register(new LabelTest());
-    }
+```php
+public function startingService(): void {
+    $this->register(new MyScreen());
 }
 ```
 
-3. start generation of your uis with the `start.cmd` or `php start.php`
+### 3. Generate
 
+```bash
+php start.php
+```
+
+This creates 3 files:
+- `ui/_ui_defs.json` — Registry of all UI files
+- `ui/server_form.json` — Server form with title conditions
+- `ui/custom_ui/my_screen.json` — Your screen definition
+
+### 4. Use in Minecraft
+
+Copy the generated `resources/pack_example/` folder into your Bedrock resource pack. The screen becomes visible when `#title_text` matches your `titleCondition()`.
+
+---
+
+## Pages
+
+### Core Elements
+- [[Element]] — Base class (anchors, size, offset, bindings, animations)
+- [[Label]] — Text display
+- [[Panel]] — Container / layout
+- [[Button]] — Interactive button
+- [[Image]] — Texture / graphics
+- [[Grid]] — Dynamic grid layout
+- [[Stack Panel]] — Auto-stacking layout
+
+### Extended Elements
+- [[Toggle]] — Checkbox / switch / radio
+- [[Slider]] — Value cursor
+- [[EditBox]] — Text input field
+- [[ScrollView]] — Scrollable container
+- [[Dropdown]] — Dropdown menu
+- [[InputPanel]] — Input handling & focus
+- [[Screen]] — Screen root element
+- [[CustomRender]] — Native renderers
+
+### Utility Elements
+- [[CloseButton]] — Pre-built close button
+- [[PlayerRender]] — Pre-built player skin viewer
+
+### Systems
+- [[Binding]] — Data binding system
+- [[Animation]] — UI animation system
+- [[Variable]] — Conditional variable system
+- [[BasicColor]] — Color utilities
+
+### Reference
+- [[Root]] — Screen builder & JSON generation
+- [[RootBuild]] — Screen interface
+- [[OrientationHelper]] — StackPanel orientation constants

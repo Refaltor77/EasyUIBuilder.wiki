@@ -103,6 +103,26 @@ $element = new Label("my_label", "text", "common.label");
 // Generates: "my_label@common.label": { ... }
 ```
 
+## Modifications
+
+Attach modifications to any element. See [[Modification]] for full details.
+
+```php
+use refaltor\ui\components\Modification;
+
+// Add a single modification
+$element->addModification(
+    Modification::insertBack(Modification::ARRAY_CONTROLS)
+        ->setValue([["new_child@common.empty_panel" => []]])
+);
+
+// Add multiple modifications
+$element->addModifications([
+    Modification::remove(Modification::ARRAY_BINDINGS, ["binding_name" => "#old"]),
+    Modification::insertBack(Modification::ARRAY_BINDINGS)->setValue([["binding_name" => "#new"]]),
+]);
+```
+
 ## Button Factory
 
 Enable the button factory system on a parent panel (required for Button elements):

@@ -110,7 +110,11 @@ Copy the generated `resources/pack_example/` folder into your Bedrock resource p
 - [[Binding]] — Data binding system
 - [[Animation]] — UI animation system
 - [[Variable]] — Conditional variable system
+- [[Modification]] — Vanilla UI modifications (v2.0)
 - [[BasicColor]] — Color utilities
+
+### Validation
+- [[JsonValidator]] — JSON schema validation (v2.0)
 
 ### Reference
 - [[Root]] — Screen builder & JSON generation

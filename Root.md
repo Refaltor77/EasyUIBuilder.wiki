@@ -28,6 +28,34 @@ $root->addAnimation($animation);       // Add single animation
 $root->addAnimations([$a1, $a2]);     // Add multiple
 ```
 
+### Vanilla Modifications
+
+Target vanilla Bedrock UI elements using path syntax. See [[Modification]] for all operations.
+
+```php
+use refaltor\ui\components\Modification;
+
+// Modify a nested vanilla element
+$root->modifyVanillaElement("hud_title_text/title_frame/title", [
+    Modification::insertBack(Modification::ARRAY_BINDINGS)
+        ->setValue([
+            [
+                "binding_type" => "view",
+                "source_property_name" => "(not (#text = 'hidden'))",
+                "target_property_name" => "#visible",
+            ]
+        ]),
+]);
+
+// Add a custom control to a vanilla screen
+$root->modifyVanillaElement("hud_screen", [
+    Modification::insertBack(Modification::ARRAY_CONTROLS)
+        ->setValue([
+            ["my_element@my_namespace.my_panel" => []]
+        ]),
+]);
+```
+
 ### Configuration
 
 ```php
@@ -58,3 +86,5 @@ The Root serializes to:
 - [[RootBuild]] — Interface for screen definitions
 - [[Animation]] — Declaring animations on Root
 - [[Element]] — Elements added to Root
+- [[Modification]] — Vanilla UI modifications via Root
+- [[JsonValidator]] — Validation of generated JSON
